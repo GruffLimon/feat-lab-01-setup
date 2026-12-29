@@ -16,13 +16,17 @@ const FREE_DELIVERY_THRESHOLD = 1200;
 const FREE_WEIGHT_LIMIT_KG = 5;
 const EXTRA_KG_FEE = 15;
 
-export function calculateDeliveryQuote(input: DeliveryInput): number {
+function assertValidDeliveryInput(input: DeliveryInput): void {
   if (!Number.isFinite(input.subtotal) || input.subtotal < 0) {
     throw new RangeError('Subtotal must be a non-negative finite number');
   }
   if (!Number.isFinite(input.weightKg) || input.weightKg <= 0) {
     throw new RangeError('Weight must be a positive finite number');
   }
+}
+
+export function calculateDeliveryQuote(input: DeliveryInput): number {
+  assertValidDeliveryInput(input);
 
   const baseFee = ZONE_BASE_FEE[input.zone];
   const qualifiesForFreeShipping =
