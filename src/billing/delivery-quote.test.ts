@@ -15,14 +15,14 @@ describe('calculateDeliveryQuote (TDD)', () => {
   });
 
   it('rejects non-positive weight', () => {
-    expect(() =>
-      calculateDeliveryQuote({ subtotal: 400, weightKg: 0, zone: 'suburb' }),
-    ).toThrow(RangeError);
+    expect(() => calculateDeliveryQuote({ subtotal: 400, weightKg: 0, zone: 'suburb' })).toThrow(
+      RangeError,
+    );
   });
 
   it('rejects negative subtotal', () => {
-    expect(() =>
-      calculateDeliveryQuote({ subtotal: -10, weightKg: 2, zone: 'region' }),
-    ).toThrow(RangeError);
+    expect(() => calculateDeliveryQuote({ subtotal: -10, weightKg: 2, zone: 'region' })).toThrow(
+      RangeError,
+    );
   });
 });
