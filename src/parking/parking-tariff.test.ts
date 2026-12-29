@@ -8,4 +8,11 @@ describe('calculateParkingFee (TDD)', () => {
       expect(() => calculateParkingFee(minutes)).toThrow(RangeError);
     },
   );
+
+  it.each([
+    [1, 0],
+    [15, 0],
+  ])('grants grace period for %i minutes -> %i UAH', (minutes, expected) => {
+    expect(calculateParkingFee(minutes)).toBe(expected);
+  });
 });
