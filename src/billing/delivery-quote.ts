@@ -12,6 +12,12 @@ const ZONE_BASE_FEE: Record<DeliveryZone, number> = {
   region: 180,
 };
 
+const FREE_DELIVERY_THRESHOLD = 1200;
+
 export function calculateDeliveryQuote(input: DeliveryInput): number {
-  return ZONE_BASE_FEE[input.zone];
+  const baseFee = ZONE_BASE_FEE[input.zone];
+  const qualifiesForFreeShipping =
+    input.zone === 'city' && input.subtotal >= FREE_DELIVERY_THRESHOLD;
+
+  return qualifiesForFreeShipping ? 0 : baseFee;
 }
