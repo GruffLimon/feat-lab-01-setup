@@ -1,5 +1,18 @@
-const GRACE_PERIOD_MINUTES = 15;
-const DAILY_CAP_UAH = 350;
+export interface TariffPolicy {
+  readonly graceMinutes: number;
+  readonly baseWindowMinutes: number;
+  readonly baseHourlyRate: number;
+  readonly overtimeHourlyRate: number;
+  readonly dailyCap: number;
+}
+
+export const DEFAULT_PARKING_POLICY: TariffPolicy = {
+  graceMinutes: 15,
+  baseWindowMinutes: 120,
+  baseHourlyRate: 30,
+  overtimeHourlyRate: 50,
+  dailyCap: 350,
+};
 
 function assertValidDuration(minutes: number): void {
   if (!Number.isFinite(minutes) || minutes <= 0) {
@@ -7,21 +20,28 @@ function assertValidDuration(minutes: number): void {
   }
 }
 
-export function calculateParkingFee(minutes: number): number {
-  assertValidDuration(minutes);
-  if (minutes <= GRACE_PERIOD_MINUTES) {
+function calculateUncappedFee(minutes: number, policy: TariffPolicy): number {
+  if (minutes <= policy.graceMinutes) {
     return 0;
   }
 
-  const baseMinutes = Math.min(minutes, 120);
+  const baseMinutes = Math.min(minutes, policy.baseWindowMinutes);
   const baseHours = Math.ceil(baseMinutes / 60);
-  let fee = baseHours * 30;
+  let fee = baseHours * policy.baseHourlyRate;
 
-  if (minutes > 120) {
-    const overtimeMinutes = minutes - 120;
+  if (minutes > policy.baseWindowMinutes) {
+    const overtimeMinutes = minutes - policy.baseWindowMinutes;
     const overtimeHours = Math.ceil(overtimeMinutes / 60);
-    fee += overtimeHours * 50;
+    fee += overtimeHours * policy.overtimeHourlyRate;
   }
 
-  return Math.min(fee, DAILY_CAP_UAH);
+  return fee;
+}
+
+export function calculateParkingFee(
+  minutes: number,
+  policy: TariffPolicy = DEFAULT_PARKING_POLICY,
+): number {
+  assertValidDuration(minutes);
+  return Math.min(calculateUncappedFee(minutes, policy), policy.dailyCap);
 }
