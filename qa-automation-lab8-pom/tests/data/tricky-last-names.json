@@ -1,0 +1,20 @@
+[
+  { "value": "", "reason": "порожній рядок" },
+  { "value": "   ", "reason": "лише пробіли" },
+  { "value": "O'Connor", "reason": "прямий апостроф" },
+  { "value": "O’Brien", "reason": "друкарський апостроф" },
+  { "value": "García-López", "reason": "дефіс" },
+  { "value": "Van Der Berg", "reason": "складене прізвище з пробілами" },
+  { "value": "Ivanov123", "reason": "цифри у прізвищі" },
+  { "value": "Smith🔥", "reason": "емодзі" },
+  { "value": "A", "reason": "один символ" },
+  {
+    "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "reason": "дуже довге прізвище (64 символи)"
+  },
+  { "value": "Ябрик-Коваль", "reason": "кирилиця з дефісом" },
+  { "value": "D'Angelo-Test", "reason": "комбінація апострофа та дефіса" },
+  { "value": " <script>alert(1)</script> ", "reason": "XSS-фрагмент і пробіли по краях" },
+  { "value": "NULL", "reason": "ключове слово" },
+  { "value": "Mc'Donald", "reason": "апостроф у середині" }
+]
