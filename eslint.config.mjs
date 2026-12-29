@@ -9,6 +9,7 @@ export default tseslint.config(
       'coverage/**',
       'node_modules/**',
       '**/node_modules/**',
+      '**/.auth/**',
       '**/playwright-report/**',
       '**/test-results/**',
     ],
