@@ -1,0 +1,1 @@
+Sample file for Lab 7 Playwright upload test.
