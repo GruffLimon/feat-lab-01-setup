@@ -13,4 +13,16 @@ describe('calculateDeliveryQuote (TDD)', () => {
   it('adds surcharge per extra kilogram over 5 kg', () => {
     expect(calculateDeliveryQuote({ subtotal: 1500, weightKg: 7.2, zone: 'city' })).toBe(45);
   });
+
+  it('rejects non-positive weight', () => {
+    expect(() =>
+      calculateDeliveryQuote({ subtotal: 400, weightKg: 0, zone: 'suburb' }),
+    ).toThrow(RangeError);
+  });
+
+  it('rejects negative subtotal', () => {
+    expect(() =>
+      calculateDeliveryQuote({ subtotal: -10, weightKg: 2, zone: 'region' }),
+    ).toThrow(RangeError);
+  });
 });
