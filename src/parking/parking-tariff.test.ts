@@ -26,4 +26,8 @@ describe('calculateParkingFee (TDD)', () => {
   ])('calculates tiered hourly fee for %i minutes -> %i UAH', (minutes, expected) => {
     expect(calculateParkingFee(minutes)).toBe(expected);
   });
+
+  it('caps daily fee at 350 UAH', () => {
+    expect(calculateParkingFee(1440)).toBe(350);
+  });
 });
