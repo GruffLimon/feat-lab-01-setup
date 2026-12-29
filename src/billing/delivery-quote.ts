@@ -13,11 +13,16 @@ const ZONE_BASE_FEE: Record<DeliveryZone, number> = {
 };
 
 const FREE_DELIVERY_THRESHOLD = 1200;
+const FREE_WEIGHT_LIMIT_KG = 5;
+const EXTRA_KG_FEE = 15;
 
 export function calculateDeliveryQuote(input: DeliveryInput): number {
   const baseFee = ZONE_BASE_FEE[input.zone];
   const qualifiesForFreeShipping =
     input.zone === 'city' && input.subtotal >= FREE_DELIVERY_THRESHOLD;
 
-  return qualifiesForFreeShipping ? 0 : baseFee;
+  const discountedBase = qualifiesForFreeShipping ? 0 : baseFee;
+  const extraKg = Math.max(0, Math.ceil(input.weightKg - FREE_WEIGHT_LIMIT_KG));
+
+  return discountedBase + extraKg * EXTRA_KG_FEE;
 }
