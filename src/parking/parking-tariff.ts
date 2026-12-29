@@ -1,4 +1,5 @@
 const GRACE_PERIOD_MINUTES = 15;
+const DAILY_CAP_UAH = 350;
 
 function assertValidDuration(minutes: number): void {
   if (!Number.isFinite(minutes) || minutes <= 0) {
@@ -22,5 +23,5 @@ export function calculateParkingFee(minutes: number): number {
     fee += overtimeHours * 50;
   }
 
-  return fee;
+  return Math.min(fee, DAILY_CAP_UAH);
 }
